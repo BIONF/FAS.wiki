@@ -1,5 +1,5 @@
 # greedyFAS
-## Output guide
+## Output format
 ```
 <?xml version="1.0"?>
 <out FAS_version="1.6.0" weighting="uniform" constraints="none" MS="new" priority="50/5000" overlap="0/0.4" efilters="0.001/0.01" timelimit="off" scoreweights="(0.7, 0.0, 0.3)" cores="1" linearized="pfam/smart" normal="cast/coils/seg/signalp/tmhmm">
