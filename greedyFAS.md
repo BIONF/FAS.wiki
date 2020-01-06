@@ -1,4 +1,4 @@
-# greedyFAS
+# greedyFAS (WIP)
 ## Output format
 ```
 <?xml version="1.0"?>
