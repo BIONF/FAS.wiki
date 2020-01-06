@@ -47,9 +47,10 @@ The second file (JOBNAME_architecture) contains the architecture of each protein
 </architectures>
 ```
 
-Above we used FAS at its very basic with no more options given then the bare necessities. However, there are a lot of options that can be changed. Remeber that you can always use the help option (-h) to display a description of all options.
+
 
 ## Weighting
+Above we used FAS at its very basic with no more options given then the bare necessities. However, there are a lot of options that can be changed. Remeber that you can always use the help option (-h) to display a description of all options.
 In the first example we used a uniform weighting, so that all features would be weighted equally. To use a different weighting we need give a reference protein set (-r):
 
 ```
