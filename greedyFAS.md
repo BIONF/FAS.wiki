@@ -15,7 +15,7 @@
         </template>
     </query>
 </out>
-```
+
 
 The root node (out) contains information about the run: First the FAS version used, then the weighting that was used (if a reference was given the correction function will be added, for example: /loge), the name of the constraint file if given, the MS (multiplicity score) scheme used, the two priority thresholds (feature number/cardinality), the overlap thresholds (size/percentage), the two e-filters (type/instance), the timelimit, the weights of the three scores (MS, CS, PS), the number of cores used, the linearized features and finally the normal features.
 
