@@ -1,4 +1,6 @@
 # greedyFAS (WIP)
+## Getting started
+
 ## Output format
 ```
 <?xml version="1.0"?>
