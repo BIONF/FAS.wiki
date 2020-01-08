@@ -1,53 +1,14 @@
 # greedyFAS (WIP)
 ## Getting started
-
-## Output format
-```
-<?xml version="1.0"?>
-<out FAS_version="1.6.0" weighting="uniform" constraints="none" MS="new" priority="50/5000" overlap="0/0.4" efilters="0.001/0.01" timelimit="off" scoreweights="(0.7, 0.0, 0.3)" cores="1" linearized="pfam/smart" normal="cast/coils/seg/signalp/tmhmm">
-    <query id="EXAMPLE" length="439">
-        <template id="EXAMPLE" score="1.0" MS="1.0" PS="1.0" CS="0.0" LS="1.0" length="439" mode="exhaustive/exhaustive">
-            <template_path>
-                <feature type="Pfam_PF00349">
-                    <instance start="98" end="238"/>
-                </feature>
-            </template_path>
-            <query_path>
-                <feature type="Pfam_PF00349">
-                    <instance start="98" end="238"/>
-                </feature>
-            </query_path>
-        </template>
-    </query>
-</out>
+Make sure you have your seed and ortholog annotation in the xml format given by the annotation script annoFAS before running the greedyFAS script. Check the annoFAS tutorial page for more information on the format. To make a standart FAS run without any additional options use this command: 
 
 ```
-
-The root node (out) contains information about the run: First the FAS version used, then the weighting that was used (if a reference was given the correction function will be added, for example: /loge), the name of the constraint file if given, the MS (multiplicity score) scheme used, the two priority thresholds (feature number/cardinality), the overlap thresholds (size/percentage), the two e-filters (type/instance), the timelimit, the weights of the three scores (MS, CS, PS), the number of cores used, the linearized features and finally the normal features.
-
-The root node has one type of child node (query) which is the proteins from the ortholog set (one node for each protein). It contains the id of the protein and the sequence length. Each query node has one type of child node, the template which is the proteins from the seed set. This node also contains the id and length of the protein together with all scores and the mode with which the path was chosen for the seed (1.) and query (2.). There are two possibilities for mode: exhaustive will always give the best path, priority might give a non optimal solution. The template node always has exactly two child nodes, the template path and the query path, which contain the chosen paths for both proteins for the score calculation. They have one type of child node (feature) which contains the feature id/name (not that the inputfile name is added at the front, like: Pfam_) and, if a reference was given, its weight in the score. If no reference was given, all features are weighted equally. Each feature node has a number of instance child nodes which list all occurrences of the feature in the path with their start and stop position.
-
-The second file (JOBNAME_architecture) contains the architecture of each protein from both sets:
-
+greedyFAS -q PATH/ortholog -s PATH/seed -j PATH/JOBNAME
 ```
-<?xml version="1.0"?>
-<architectures>
-    <template id="EXAMPLE" length="439">
-        <architecture>
-            <feature type="Pfam_PF00349" evalue="NULL">
-                <instance inst_eval="NULL" start="98" end="238"/>
-            </feature>
-        </architecture>
-    </template>
-    <query id="EXAMPLE" length="439">
-        <architecture>
-            <feature type="Pfam_PF00349" evalue="NULL">
-                <instance inst_eval="NULL" start="98" end="238"/>
-            </feature>
-        </architecture>
-    </query>
-</architectures>
-```
+The -j variable allows you to set an outputname and output path. If no path is given the output will be named out.
+By default, FAS creates two xml files as output, jobname.xml and jobname_architecture.xml. See Output Formats for more information
+
+
 
 
 
@@ -241,16 +202,51 @@ python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME --bidirectional (-r
 
 This will generate two normal output-files. One for each scoring direction. Additionally, it creates a csv file that gives a short overview over all scores or, if activated, the phyloprofile output.
 
-## Additional Scripts
-parserInterPro.py
-This script can parse the .csv output of InterProScan and create .xml input files for FAS. By default, all member databases of InterPro get their own xml file:
+## Output Formats
+The standart FAS output contains the fas score for each protein pairing as well as the paths through both architectures taken during linearization. Below you can see an example:
+```
+<?xml version="1.0"?>
+<out FAS_version="1.6.0" weighting="uniform" constraints="none" MS="new" priority="50/5000" overlap="0/0.4" efilters="0.001/0.01" timelimit="off" scoreweights="(0.7, 0.0, 0.3)" cores="1" linearized="pfam/smart" normal="cast/coils/seg/signalp/tmhmm">
+    <query id="EXAMPLE" length="439">
+        <template id="EXAMPLE" score="1.0" MS="1.0" PS="1.0" CS="0.0" LS="1.0" length="439" mode="exhaustive/exhaustive">
+            <template_path>
+                <feature type="Pfam_PF00349">
+                    <instance start="98" end="238"/>
+                </feature>
+            </template_path>
+            <query_path>
+                <feature type="Pfam_PF00349">
+                    <instance start="98" end="238"/>
+                </feature>
+            </query_path>
+        </template>
+    </query>
+</out>
 
 ```
-python parserInterPro.py -i INPUT.csv -o OUTPUTFOLDER
-```
 
-or as a single file:
+The root node (out) contains information about the run: First the FAS version used, then the weighting that was used (if a reference was given the correction function will be added, for example: /loge), the name of the constraint file if given, the MS (multiplicity score) scheme used, the two priority thresholds (feature number/cardinality), the overlap thresholds (size/percentage), the two e-filters (type/instance), the timelimit, the weights of the three scores (MS, CS, PS), the number of cores used, the linearized features and finally the normal features.
+
+The root node has one type of child node (query) which is the proteins from the ortholog set (one node for each protein). It contains the id of the protein and the sequence length. Each query node has one type of child node, the template which is the proteins from the seed set. This node also contains the id and length of the protein together with all scores and the mode with which the path was chosen for the seed (1.) and query (2.). There are two possibilities for mode: exhaustive will always give the best path, priority might give a non optimal solution. The template node always has exactly two child nodes, the template path and the query path, which contain the chosen paths for both proteins for the score calculation. They have one type of child node (feature) which contains the feature id/name (not that the inputfile name is added at the front, like: Pfam_) and, if a reference was given, its weight in the score. If no reference was given, all features are weighted equally. Each feature node has a number of instance child nodes which list all occurrences of the feature in the path with their start and stop position.
+
+The second file (JOBNAME_architecture) contains the full architecture of each protein from both sets:
 
 ```
-python parserInterPro.py -i INPUT.csv -o OUTPUTFOLDER -s
+<?xml version="1.0"?>
+<architectures>
+    <template id="EXAMPLE" length="439">
+        <architecture>
+            <feature type="Pfam_PF00349" evalue="NULL">
+                <instance inst_eval="NULL" start="98" end="238"/>
+            </feature>
+        </architecture>
+    </template>
+    <query id="EXAMPLE" length="439">
+        <architecture>
+            <feature type="Pfam_PF00349" evalue="NULL">
+                <instance inst_eval="NULL" start="98" end="238"/>
+            </feature>
+        </architecture>
+    </query>
+</architectures>
 ```
