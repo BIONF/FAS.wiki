@@ -9,9 +9,6 @@ The -j variable allows you to set an outputname and output path. If no path is g
 By default, FAS creates two xml files as output, jobname.xml and jobname_architecture.xml. See Output Formats for more information
 
 
-
-
-
 ## Weighting
 Above we used FAS at its very basic with no more options given then the bare necessities. However, there are a lot of options that can be changed. Remember that you can always use the help option (-h) to display a description of all options.
 In the first example we used a uniform weighting, so that all features would be weighted equally. To use a different weighting we need give a reference protein set (-r):
@@ -85,7 +82,7 @@ Using the feature_info (-y) will give you a file with information on the abundan
 python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -y
 ```
 
-FAS can write the output as the Phyloprofile input format by using --phyloprofile. This option needs a mapping file that maps all query proteins to their species ncbi id. If the architecture output is deactivated, FAS will not create the .domains outputs.
+FAS can write the output as the [PhyloProfile](https://github.com/BIONF/PhyloProfile) input format by using --phyloprofile. This option needs a mapping file that maps all query proteins to their species ncbi id. If the architecture output is deactivated, FAS will not create the .domains outputs.
 
 ```
 python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME --phyloprofile PATH/mapping_file
