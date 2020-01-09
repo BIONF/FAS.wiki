@@ -1,5 +1,5 @@
 # parseInterPro
-This script can parse the .csv output of InterProScan and create .xml input files for FAS. By default, all member databases of InterPro get their own xml file:
+This script can parse the `.csv` output of **InterProScan** and create `.xml` input files for **FAS**. By default, all member databases of InterPro get their own xml file:
 
 ```
 parseInterPro -i INPUT.csv -o OUTPUTFOLDER
