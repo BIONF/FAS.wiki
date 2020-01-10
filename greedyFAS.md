@@ -1,4 +1,11 @@
 # greedyFAS
+* [Getting Started](##getting-started)
+* [Weighting](##weighting)
+* [In/Output Options](##in/output-options)
+* [Threshold Options](##threshold-options)
+* [Additional Options](##additional-options)
+* [Output Formats](##output-formats)
+
 ## Getting started
 Make sure you have your seed and ortholog annotation in the xml format given by the annotation script annoFAS before running the greedyFAS script. Check the annoFAS tutorial page for more information on the format. To make a standart FAS run without any additional options use this command: 
 
