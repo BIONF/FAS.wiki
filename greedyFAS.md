@@ -21,7 +21,7 @@ Above we used FAS at its very basic with no more options given then the bare nec
 In the first example we used a uniform weighting, so that all features would be weighted equally. To use a different weighting we need give a reference protein set (-r):
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -r PATH/reference
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -r PATH/reference
 ```
 
 The reference set is there give FAS information on the abundance of the features so that it can create a weighting based on that. It should have the same format as the two input sets (seed&ortholog). If you are not sure what set to use you should go with the proteome of the species the ortholog protein came from.
@@ -29,7 +29,7 @@ The reference set is there give FAS information on the abundance of the features
 You can use the weight correction option (-g) to change the correction function on the feature counts (default: loge):
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -r PATH/reference -g linear
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -r PATH/reference -g linear
 ```
 
 This sets the weighting to the original from FACT.
@@ -37,7 +37,7 @@ This sets the weighting to the original from FACT.
 Finally you can give FAS a file with weight constraints (-x):
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -r PATH/reference -x PATH/weight_constraints
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -r PATH/reference -x PATH/weight_constraints
 ```
 
 This file should look like this:
@@ -60,7 +60,7 @@ The sum of all constraint values under #tool_constraints as well as #feature_con
 Finally you can also change the weighting of the individual scores themselves with the weights option (-w):
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -w (0.6, 0.1, 0.3)
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -w (0.6, 0.1, 0.3)
 ```
 
 This would set the weight of the MS to 0.6, the CS to 0.1 and the PS to 0.3. The CS will only be calculated if its weight is higher than 0. (Not recommended to change this)
@@ -69,30 +69,30 @@ This would set the weight of the MS to 0.6, the CS to 0.1 and the PS to 0.3. The
 You can use the extendedout option (-e) to deactivate the _architecture output:
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -e
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -e
 ```
 
 The --query_id and --seed_id allow you to choose proteins (either option takes a variable number of arguments) from the query and seed input by their id and only make the calculation for them
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -e --query_id q_protein_1 q_protein_2 --seed_protein s_protein_967
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -e --query_id q_protein_1 q_protein_2 --seed_protein s_protein_967
 ```
 
 You can use the raw_output option (-a) to make FAS output its score to STDOUT by setting it to 1 or 2. 1 also suppresses the normal xml output:
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -a 1
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -a 1
 ```
 
 Using the feature_info (-y) will give you a file with information on the abundance of all seed and query features in the reference
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -y
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -y
 ```
 
 FAS can write the output as the [PhyloProfile](https://github.com/BIONF/PhyloProfile) input format by using --phyloprofile. This option needs a mapping file that maps all query proteins to their species ncbi id. If the architecture output is deactivated, FAS will not create the .domains outputs.
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME --phyloprofile PATH/mapping_file
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --phyloprofile PATH/mapping_file
 ```
 
 The mapping file is a table seperated by tabs:
@@ -106,7 +106,7 @@ protein_id_3    ncbi_id
 Finally you can use the featuretypes option (-d) to change what feature file FAS will use and which will be linearized:
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -d PATH/featuretypes
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -d PATH/featuretypes
 ```
 
 This needs a file that looks like this:
@@ -155,25 +155,25 @@ OR
 You can change the e-value filter for features with the efilter option (-f) and for feature instances with the inst_efilter (-i):
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -f 0.002 -i 0.02
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -f 0.002 -i 0.02
 ```
 
 You can also change the thresholds for priority mode with the priority_threshold option (-t) for the total number of feature instances and the max_cardinality option (-m) for the number of paths:
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -t 40 -m 4000
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -t 40 -m 4000
 ```
 
 There is also the possibility of allowing small overlaps in the path. This can be done by setting max_overlap (-c) to an overlap size (in amino acids) of your choice:
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -c 10
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -c 10
 ```
 
 By default overlaps are allowed to take up at maximum 40% of the size of either feature. This can be changed by using the max_overlap_percentage (set by using a value between 0.0 and 1.0).
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME -c 10 --max_overlap_percentage 0.5
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -c 10 --max_overlap_percentage 0.5
 ```
 
 This would set the threshold to 50%.
@@ -183,25 +183,25 @@ This would set the threshold to 50%.
 The prior checks using the priority thresholds can be deactivated using the no_priority_check option (not recommended):
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME --no_priority_check
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --no_priority_check
 ```
 
 This opens up two more options: First the timelimit option. This option allows you to set(in seconds)/deactivate(set to 0) the timelimit the calculation for each pair is allowed to take before priority mode takes over (default 7200s). Secondly, the cores option which allows you to run the calculation on multiple cores:
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME --no_priority_check --cores 4 --timelimit 600
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --no_priority_check --cores 4 --timelimit 600
 ```
 
 You can switch to the classic MS calculation using the classicMS option:
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME --classicMS
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --classicMS
 ```
 
 Finally, the bidirectional option tells FAS to run the scoring in both directions. You can give a second reference for the reverse run using --ref_2 otherwise FAS will use the first reference for both calculations.
 
 ```
-python greedyFAS.py -q PATH/ortholog -s PATH/seed -j JOBNAME --bidirectional (-r PATH/reference_1 --ref_2 PATH/reference_2)
+greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --bidirectional (-r PATH/reference_1 --ref_2 PATH/reference_2)
 ```
 
 This will generate two normal output-files. One for each scoring direction. Additionally, it creates a csv file that gives a short overview over all scores or, if activated, the phyloprofile output.
