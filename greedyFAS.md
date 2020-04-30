@@ -45,7 +45,7 @@ This file should look like this:
 ```
  #tool_constraints (this line must be kept)
  cast N
- coils N
+ flps N
  pfam 0.5
  seg 0.1
  signalp N
@@ -117,7 +117,7 @@ This needs a file that looks like this:
  smart
  #normal
  cast
- coils
+ flps
  seg
  signalp
  tmhmm
@@ -210,7 +210,7 @@ This will generate two normal output-files. One for each scoring direction. Addi
 The standart FAS output contains the fas score for each protein pairing as well as the paths through both architectures taken during linearization. Below you can see an example:
 ```
 <?xml version="1.0"?>
-<out FAS_version="1.6.0" weighting="uniform" constraints="none" MS="new" priority="50/5000" overlap="0/0.4" efilters="0.001/0.01" timelimit="off" scoreweights="(0.7, 0.0, 0.3)" cores="1" linearized="pfam/smart" normal="cast/coils/seg/signalp/tmhmm">
+<out FAS_version="1.6.0" weighting="uniform" constraints="none" MS="new" priority="50/5000" overlap="0/0.4" efilters="0.001/0.01" timelimit="off" scoreweights="(0.7, 0.0, 0.3)" cores="1" linearized="pfam/smart" normal="cast/flps/seg/signalp/tmhmm">
     <query id="EXAMPLE" length="439">
         <template id="EXAMPLE" score="1.0" MS="1.0" PS="1.0" CS="0.0" LS="1.0" length="439" mode="exhaustive/exhaustive">
             <template_path>
