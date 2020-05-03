@@ -44,7 +44,7 @@ This file should look like this:
 
 ```
  #tool_constraints (this line must be kept)
- cast N
+ coils N
  flps N
  pfam 0.5
  seg 0.1
@@ -116,7 +116,7 @@ This needs a file that looks like this:
  pfam
  smart
  #normal
- cast
+ coils
  flps
  seg
  signalp
