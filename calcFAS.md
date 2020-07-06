@@ -14,10 +14,13 @@ calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS
 ```
 The [-s|--seed] and [-q|--query] options designate the input files for the seed and the query. These file should be in fasta format and can contain any number sequences. The [-a|--annotation_dir] designates a directory where the feature annotations for the seed and query will be stored. These annotations will be of the same name as the fasta file (ortholog.json, seed.json) and are in json format If an annotation already exist in this directory FAS will use it by default and skip the annotation step. The [-o|--out_dir] option designates an output directory for FAS. By default, FAS creates two output files named seed#query.tsv and seed#query_forward.domains. 
 
+## General Options
+FAS comes with multitude of options. 
+
 
 ## Weighting
 Above we used FAS at its very basic with no more options given then the bare necessities. However, there are a lot of options that can be changed. Remember that you can always use the help option (-h) to display a description of all options.
-In the first example we used a uniform weighting, so that all features would be weighted equally. To use a different weighting we need give a reference protein set (-r):
+In the first example we used a uniform weighting, so that all features would be weighted equally. To use a different weighting we need give a reference protein set [-r|]:
 
 ```
 greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -r PATH/reference
