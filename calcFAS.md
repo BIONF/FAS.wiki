@@ -12,7 +12,7 @@ FAS can be run by using the following command:
 ```
 calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT
 ```
-The [-q/--query ]
+The [-s|--seed] and [-q|--query] designate the input files for the seed and the query. These file should be in fasta format and can contain any number sequences. The [-a|--annotation_dir] designates a directory where the feature annotations for the seed and query will be stored. 
 
 
 ## Weighting
