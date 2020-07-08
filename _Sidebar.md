@@ -2,6 +2,8 @@
 **[[Home]]**
 
 # How-to
+**[[Installation]]**
+
 **[[prepareFAS]]**
 
 **[[annoFAS]]**
