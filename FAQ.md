@@ -1,3 +1,4 @@
+## Set python3 as default
 [For Ubuntu only]
 As Python2 will soon not being supported anymore, we should move to Python3. To make Python3 as default Python for your system, just add this line at the beginning of your `~/.bashrc` file
 ```
