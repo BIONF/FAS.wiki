@@ -8,4 +8,4 @@
 
 **[[calcFAS]]**
 
-# FQA
+# FAQ
