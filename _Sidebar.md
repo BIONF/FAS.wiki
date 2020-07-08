@@ -1,4 +1,6 @@
 # Introduction
+**[[Home]]**
+
 # How-to
 **[[prepareFAS]]**
 
