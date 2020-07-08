@@ -1,0 +1,54 @@
+# Introduction
+
+`prepareFAS` is used to prepare the annotation tools and databases that are used by default by FAS.
+
+Currently, FAS uses 7 standard databases/annotation tools: [PFAM](https://pfam.xfam.org/), [SMART](http://smart.embl-heidelberg.de/), [fLPS](http://biology.mcgill.ca/faculty/harrison/flps.html), [SEG](http://www.biology.wustl.edu/gcg/seg.html), [COILS](https://embnet.vital-it.ch/software/COILS_form.html), [THMHH 2.0c](http://www.cbs.dtu.dk/services/TMHMM/) and [SignalP 4.1g](http://www.cbs.dtu.dk/services/SignalP/). 
+
+__*NOTE: we provide compiled code only for Pfam, SMART, COILS and SEG. fLPS will be automatically downloaded and installed. For TMHMM and SignalP, you can decide if you want to include those two tools to the annotation step (recommended) or ignore them. For using TMHMM version 2.0c and SignalP version 4.1g, you need to request a license from the authors at https://services.healthtech.dtu.dk, and save the downloaded files in the same directory. FAS will do the rest for you ;-)*__
+__*NOTE2: SignalP 5.0b is not supported yet!!!*__
+
+# Usage
+
+*I use `~/annotation_tools` as the directory for the installed annotation tools throughout this manual. You can change it according to your need!* 
+
+## Newly install the annotation tools
+```
+prepareFAS -t ~/annotation_tools
+```
+Inside the output directory `~/annotation_tools` you will find a file called *annoTools.txt* that contains all installed annotation tools. If you wish to discard any of them from the annotation process, you can just remove the unneeded tools from that file.
+
+If the function successfully finished and all the installed tools are runable, you will see **#checked** at the last line of *annoTools.txt*.  In case any of the tools cannot be run and you want to exclude them from the annotation pipeline, you can remove the corresponding line(s) from the *annoTools.txt* file and run the function again to check the rest:
+```
+prepareFAS -t ~/annotation_tools --checkExecutable
+```
+
+*Without the **#cheched** line in the *annoTools.txt* file, other FAS functions (like `annoFAS` and `calcFAS`) cannot be run.*
+
+## Reinstall annotation tools
+
+In some cases you will need to reinstall or update the annotation tools:
+```
+prepareFAS -t ~/annotation_tools --force
+```
+Please note, in this case, the file *annoTools.txt* will be also rewritten. If you've modified it before, you need to do that again.
+
+## Write path configuration file
+
+After `prepareFAS` successfully run, the path to the annotation tools (`~/annotation_fas` in this case) will be saved in a configuration file for FAS (`path/to/python3/libraries/greedyFAS/pathconfig.txt`). Without this file, `annoFAS` will not be executable. 
+
+If you need to re-create this path configuration file, e.g. after re-installing FAS, using the *old annotation tools*, you can run `prepareFAS` with **--savePath** option
+```
+prepareFAS -t ~/annotation_tools --savePath
+```
+
+## Check if FAS ready to run
+
+```
+prepareFAS -t ./ --check
+```
+
+Here the input for **-t** can be any path. This command will tell you if any errors occur with the annotation tools, or if `pathconfig.txt` file does not exist. If everything are fine and FAS is ready to run, you will get a confirm message together with the path to installed annotation tools, such as:
+```
+vinh@vinh-desktop:~/bionf/FAS$ prepareFAS -t ./ --check
+Annotation tools can be found at /home/vinh/annotation_fas. FAS is ready to run!
+```
