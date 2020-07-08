@@ -1,3 +1,11 @@
+# Table of Contents
+* [Introduction](#introduction)
+* [Usage](#usage)
+   * [Annotate input sequences](#annotate_input_sequences)
+   * [Re-annotate existing annotation](#re_annotate_existing_annotation)
+   * [Extract annotations from existing file](#extract_annotations_from_existing_file)
+   * [More](#more)
+
 # Introduction
 
 `annoFAS` is used to perform feature annotation for a list of input protein sequences in FASTA format.
