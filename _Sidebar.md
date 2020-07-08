@@ -10,4 +10,6 @@
 
 **[[annoParserFAS]]**
 
-# FAQ
+# Others
+
+**[[FAQ]]**
