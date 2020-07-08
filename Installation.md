@@ -19,6 +19,7 @@ Then, from an activated conda environment, install FAS with
 ```
 conda install -c BIONF fas
 ```
+After installing, please run **[prepareFAS](https://github.com/BIONF/FAS/wiki/prepareFAS)** to configure FAS before using.
 
 # Install without Anaconda
 
@@ -43,3 +44,4 @@ and then add the following line to the end of your `.bashrc` or `.bash_profile` 
 ```
 export PATH=$HOME/.local/bin:$PATH
 ```
+After installing, please run **[prepareFAS](https://github.com/BIONF/FAS/wiki/prepareFAS)** to configure FAS before using.
