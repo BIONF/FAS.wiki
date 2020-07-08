@@ -1,5 +1,7 @@
 # NOTE: FAS works only with **Python3**
 
+Check [FAQ](https://github.com/BIONF/FAS/wiki/FAQ) for setting python3 as default in Ubuntu.
+
 # Install with Anaconda
 
 You may have to add bioconda to your channels beforehand as FAS requires the some packages from this channel:
