@@ -15,7 +15,10 @@ calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS
 The [-s|--seed] and [-q|--query] options designate the input files for the seed and the query. These file should be in fasta format and can contain any number sequences. The [-a|--annotation_dir] designates a directory where the feature annotations for the seed and query will be stored. These annotations will be of the same name as the fasta file (ortholog.json, seed.json) and are in json format If an annotation already exist in this directory FAS will use it by default and skip the annotation step. The [-o|--out_dir] option designates an output directory for FAS. By default, FAS creates two output files named seed#query.tsv and seed#query_forward.domains. 
 
 ## General Options
-FAS comes with multitude of options. The first group of options, the general arguments,  
+FAS comes with multitude of options. The first group of options, the general arguments, contains 4 arguments.
+[--bidirectional] if this option is used, FAS will calculate the score in both directions (seed -> query, query -> seed). This will create a second .domains file
+[--cpus] With this option you can define how many cpus calcFAS is allowed to use
+[--pairwise] 
 
 
 ## Weighting
