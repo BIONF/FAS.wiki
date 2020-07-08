@@ -1,9 +1,9 @@
 # Table of Contents
 * [Introduction](#introduction)
 * [Usage](#usage)
-   * [Annotate input sequences](#annotate_input_sequences)
-   * [Re-annotate existing annotation](#re_annotate_existing_annotation)
-   * [Extract annotations from existing file](#extract_annotations_from_existing_file)
+   * [Annotate input sequences](#annotate-input-sequences)
+   * [Re-annotate existing annotation](#re-annotate-existing-annotation)
+   * [Extract annotations from existing file](#extract-annotations-from-existing-file)
    * [More](#more)
 
 # Introduction
