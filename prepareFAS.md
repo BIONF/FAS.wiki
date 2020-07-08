@@ -1,10 +1,10 @@
 # Table of Contents
 * [Introduction](#introduction)
 * [Usage](#usage)
-   * [Newly install annotation tools](#newly_install_annotation_tools)
-   * [Reinstall annotation tools](#reinstall_annotation_tools)
-   * [Write path configuration file](#write_path_configuration_file)
-   * [Check if FAS ready to run](#check_if_FAS_ready_to_run)
+   * [Newly install annotation tools](#newly-install-annotation-tools)
+   * [Reinstall annotation tools](#reinstall-annotation-tools)
+   * [Write path configuration file](#write-path-configuration-file)
+   * [Check if FAS ready to run](#check-if-FAS-ready-to-run)
 
 
 # Introduction
