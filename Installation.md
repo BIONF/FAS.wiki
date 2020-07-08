@@ -1,7 +1,7 @@
 # Table of Contents
 * [NOTE](#note)
-* [Install with Anaconda](#install_with_anaconda)
-* [Install without Anaconda](#install_without_anaconda)
+* [Install with Anaconda](#install-with-anaconda)
+* [Install without Anaconda](#install-without-anaconda)
 
 # NOTE: FAS works only with **Python3**
 
