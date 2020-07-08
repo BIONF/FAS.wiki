@@ -1,3 +1,12 @@
+# Table of Contents
+* [Introduction](#introduction)
+* [Usage](#usage)
+   * [Newly install annotation tools](#newly_install_annotation_tools)
+   * [Reinstall annotation tools](#reinstall_annotation_tools)
+   * [Write path configuration file](#write_path_configuration_file)
+   * [Check if FAS ready to run](#check_if_FAS_ready_to_run)
+
+
 # Introduction
 
 `prepareFAS` is used to prepare the annotation tools and databases that are used by default by FAS.
@@ -12,7 +21,7 @@ __*NOTE2: SignalP 5.0b is not supported yet!!!*__
 
 *I use `~/annotation_tools` as the directory for the installed annotation tools throughout this manual. You can change it according to your need!* 
 
-## Newly install the annotation tools
+## Newly install annotation tools
 ```
 prepareFAS -t ~/annotation_tools
 ```
