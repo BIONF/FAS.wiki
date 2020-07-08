@@ -1,3 +1,8 @@
+# Table of Contents
+* [NOTE](#note)
+* [Install with Anaconda](#install_with_anaconda)
+* [Install without Anaconda](#install_without_anaconda)
+
 # NOTE: FAS works only with **Python3**
 
 Check [FAQ](https://github.com/BIONF/FAS/wiki/FAQ) for setting python3 as default in Ubuntu.
