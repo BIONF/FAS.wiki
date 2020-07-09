@@ -22,4 +22,4 @@ If you want FAS to directly calculate the score in both directions, you can use 
 ```
 calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -r PATH/proteome.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT --bidirectional --ref_2 PATH/proteome2.fasta
 ```
-The [--ref_2] options allows you to give a second proteome for the weighting for the reverse scores
+The [--ref_2] options allows you to give a second proteome for the weighting for the reverse scores, otherwise both scoring directions use the same reference.
