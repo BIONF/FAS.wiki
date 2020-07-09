@@ -1,5 +1,6 @@
 * [General Options](#general-options)
-* [In/Output Options]()
+* [Input Options](#input-options)
+* [Output Options](#output-options)
 * [Weighting Options]()
 * [Threshold Options]()
 
@@ -55,6 +56,11 @@ calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS
 The additional annotation file should be place in the annotation directory. If the file name for the seed is someseed.fasta than the extra annotation files should be named someseed_[EXTRA_ANNOTATION].json (eg someseed_new.json for the example), these extra files need to exist for seed, query and the references (if given). Multiple names for extra annotations can be given. 
 
 You can create these .json files from tsv formatted files by using the annoParserFAS script that comes with FAS
+
+
+## Output Options
+FAS has several different ways to return the output of the calculation to the user:
+
 
 
 ## Weighting
@@ -231,67 +237,4 @@ This opens up two more options: First the timelimit option. This option allows y
 
 ```
 greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --no_priority_check --cores 4 --timelimit 600
-```
-
-You can switch to the classic MS calculation using the classicMS option:
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --classicMS
-```
-
-Finally, the bidirectional option tells FAS to run the scoring in both directions. You can give a second reference for the reverse run using --ref_2 otherwise FAS will use the first reference for both calculations.
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --bidirectional (-r PATH/reference_1 --ref_2 PATH/reference_2)
-```
-
-This will generate two normal output-files. One for each scoring direction. Additionally, it creates a csv file that gives a short overview over all scores or, if activated, the phyloprofile output.
-
-## Output Formats
-The standart FAS output contains the fas score for each protein pairing as well as the paths through both architectures taken during linearization. Below you can see an example:
-```
-<?xml version="1.0"?>
-<out FAS_version="1.6.0" weighting="uniform" constraints="none" MS="new" priority="50/5000" overlap="0/0.4" efilters="0.001/0.01" timelimit="off" scoreweights="(0.7, 0.0, 0.3)" cores="1" linearized="pfam/smart" normal="cast/flps/seg/signalp/tmhmm">
-    <query id="EXAMPLE" length="439">
-        <template id="EXAMPLE" score="1.0" MS="1.0" PS="1.0" CS="0.0" LS="1.0" length="439" mode="exhaustive/exhaustive">
-            <template_path>
-                <feature type="Pfam_PF00349">
-                    <instance start="98" end="238"/>
-                </feature>
-            </template_path>
-            <query_path>
-                <feature type="Pfam_PF00349">
-                    <instance start="98" end="238"/>
-                </feature>
-            </query_path>
-        </template>
-    </query>
-</out>
-
-```
-
-The root node (out) contains information about the run: First the FAS version used, then the weighting that was used (if a reference was given the correction function will be added, for example: /loge), the name of the constraint file if given, the MS (multiplicity score) scheme used, the two priority thresholds (feature number/cardinality), the overlap thresholds (size/percentage), the two e-filters (type/instance), the timelimit, the weights of the three scores (MS, CS, PS), the number of cores used, the linearized features and finally the normal features.
-
-The root node has one type of child node (query) which is the proteins from the ortholog set (one node for each protein). It contains the id of the protein and the sequence length. Each query node has one type of child node, the template which is the proteins from the seed set. This node also contains the id and length of the protein together with all scores and the mode with which the path was chosen for the seed (1.) and query (2.). There are two possibilities for mode: exhaustive will always give the best path, priority might give a non optimal solution. The template node always has exactly two child nodes, the template path and the query path, which contain the chosen paths for both proteins for the score calculation. They have one type of child node (feature) which contains the feature id/name (not that the inputfile name is added at the front, like: Pfam_) and, if a reference was given, its weight in the score. If no reference was given, all features are weighted equally. Each feature node has a number of instance child nodes which list all occurrences of the feature in the path with their start and stop position.
-
-The second file (JOBNAME_architecture) contains the full architecture of each protein from both sets:
-
-```
-<?xml version="1.0"?>
-<architectures>
-    <template id="EXAMPLE" length="439">
-        <architecture>
-            <feature type="Pfam_PF00349" evalue="NULL">
-                <instance inst_eval="NULL" start="98" end="238"/>
-            </feature>
-        </architecture>
-    </template>
-    <query id="EXAMPLE" length="439">
-        <architecture>
-            <feature type="Pfam_PF00349" evalue="NULL">
-                <instance inst_eval="NULL" start="98" end="238"/>
-            </feature>
-        </architecture>
-    </query>
-</architectures>
 ```
