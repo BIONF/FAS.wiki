@@ -1,3 +1,8 @@
+* General Options
+* In/Output Options
+* Weighting Options
+* Threshold Options
+
 ## General Options
 FAS comes with multitude of options. The first group of options, the general arguments, contains 4 arguments.
 [--bidirectional] if this option is used, FAS will calculate the score in both directions (seed -> query, query -> seed). This will create a second .domains file
