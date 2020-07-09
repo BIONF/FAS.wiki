@@ -23,6 +23,28 @@ calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS
 
 (2) The other two input option allow you to use different feature sets:
 
+[-d|--feature_types] With this option you can give FAS an input file that controls which feature groups should be used for the calculations. You can also define which features should be linearized.
+
+```
+calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT  -d PATH/featuretypes
+```
+
+This needs a file that looks like this:
+
+```
+ #linearized
+ pfam
+ smart
+ #normal
+ coils
+ flps
+ seg
+ signalp
+ tmhmm
+ newfeatures
+```
+
+All features under #linearized
 
 
 ## Weighting
