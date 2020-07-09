@@ -17,7 +17,9 @@ The [-s|--seed] and [-q|--query] options designate the input files for the seed 
 ## General Options
 FAS comes with multitude of options. The first group of options, the general arguments, contains 4 arguments.
 [--bidirectional] if this option is used, FAS will calculate the score in both directions (seed -> query, query -> seed). This will create a second .domains file
+
 [--cpus] With this option you can define how many cpus calcFAS is allowed to use
+
 [--pairwise] 
 
 
