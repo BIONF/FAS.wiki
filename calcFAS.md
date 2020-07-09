@@ -20,7 +20,7 @@ FAS comes with multitude of options. The first group of options, the general arg
 
 [--cpus] With this option you can define how many cpus calcFAS is allowed to use
 
-[--pairwise] 
+[--pairwise] With this option you can give FAS a file containing pairs of protein ids. Instead of doing an all against all calculation FAS will only calculate scores for these pairs. Each line in the file should contain one tab seperated pair with the seed protein first and query second. The proteins need to be present in the seed and query input files.
 
 
 ## Weighting
