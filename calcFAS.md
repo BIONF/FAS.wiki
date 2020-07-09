@@ -1,4 +1,4 @@
-# greedyFAS
+# calcFAS
 * [Getting Started](#getting-started)
 * [General Options](#general-options)
 * [Weighting](#weighting)
