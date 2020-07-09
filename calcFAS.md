@@ -1,11 +1,13 @@
 # calcFAS
+* [Introductions](#introductions)
 * [Getting Started](#getting-started)
-* [General Options](#general-options)
-* [Weighting](#weighting)
-* [In/Output Options](#in/output-options)
-* [Threshold Options](#threshold-options)
-* [Additional Options](#additional-options)
-* [Output Formats](#output-formats)
+* [Advanced Usage](#advanced-usage)
+    * [General Options](#general-options)
+    * [Weighting](#weighting)
+    * [In/Output Options](#in/output-options)
+    * [Threshold Options](#threshold-options)
+    * [Additional Options](#additional-options)
+    * [Output Formats](#output-formats)
 
 ## Getting started
 FAS can be run by using the following command:
