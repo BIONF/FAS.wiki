@@ -1,7 +1,7 @@
-* General Options
-* In/Output Options
-* Weighting Options
-* Threshold Options
+* [General Options](#general-options)
+* [In/Output Options]()
+* [Weighting Options]()
+* [Threshold Options]()
 
 ## General Options
 FAS comes with multitude of options. The first group of options, the general arguments, contains 4 arguments.
