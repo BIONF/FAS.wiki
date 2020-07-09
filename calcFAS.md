@@ -9,6 +9,9 @@
     * [Additional Options](#additional-options)
     * [Output Formats](#output-formats)
 
+## Introduction
+calcFAS is the main script of FAS. It can be used directly with a seed and query input in fasta format. calcFAS calculates the Feature Architecture Similarity between protein pairs.
+
 ## Getting started
 FAS can be run by using the following command:
 
