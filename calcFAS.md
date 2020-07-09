@@ -1,13 +1,8 @@
 # calcFAS
 * [Introductions](#introductions)
 * [Getting Started](#getting-started)
-* [Advanced Usage](#advanced-usage)
-    * [General Options](#general-options)
-    * [Weighting](#weighting)
-    * [In/Output Options](#in/output-options)
-    * [Threshold Options](#threshold-options)
-    * [Additional Options](#additional-options)
-    * [Output Formats](#output-formats)
+* [Advanced Usage](https://github.com/BIONF/FAS/wiki/calcFAS-Advanced-Usage)
+* [File Formats](https://github.com/BIONF/FAS/wiki/file-formats)
 
 ## Introduction
 calcFAS is the main script of FAS. It can be used directly with a seed and query input in fasta format. calcFAS calculates the Feature Architecture Similarity between protein pairs.
@@ -28,8 +23,3 @@ If you want FAS to directly calculate the score in both directions, you can use 
 calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -r PATH/proteome.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT --bidirectional --ref_2 PATH/proteome2.fasta
 ```
 The [--ref_2] options allows you to give a second proteome for the weighting for the reverse scores
-
-
-## [Advanced Usage](https://github.com/BIONF/FAS/wiki/calcFAS-Advanced-Usage)
-
-## [File Formats](https://github.com/BIONF/FAS/wiki/file-formats)
