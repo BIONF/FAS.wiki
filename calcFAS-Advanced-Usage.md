@@ -10,7 +10,18 @@ FAS comes with multitude of options. The first group of options, the general arg
 
 [--cpus] With this option you can define how many cpus calcFAS is allowed to use
 
-[--pairwise] With this option you can give FAS a file containing pairs of protein ids. Instead of doing an all against all calculation FAS will only calculate scores for these pairs. Each line in the file should contain one tab seperated pair with the seed protein first and query second. The proteins need to be present in the seed and query input files.
+## Input Options
+(1) There are several options that have an influence on the input of FAS. The first three options deal with which protein pairs should be scored:
+
+[--seed_id] / [--query_id] These two options allow you to give a number of protein from either the seed or query fasta file. FAS will only calculated scores for the chosen ids in an all against all manner:
+
+```
+calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT --seed_id ID_1 ID_2 ... query_id ID_A
+```
+
+[--pairwise] With this option you can give FAS a file containing pairs of protein ids. Instead of doing an all against all calculation FAS will only calculate scores for these pairs. Each line in the file should contain one tab separated pair with the seed protein first and query second. The proteins need to be present in the seed and query input files.
+
+(2) The other two input option allow you to use different feature sets:
 
 
 
