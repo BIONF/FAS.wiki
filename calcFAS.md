@@ -1,5 +1,6 @@
 # greedyFAS
 * [Getting Started](#getting-started)
+* [General Options](#general-options)
 * [Weighting](#weighting)
 * [In/Output Options](#in/output-options)
 * [Threshold Options](#threshold-options)
