@@ -44,7 +44,17 @@ This needs a file that looks like this:
  newfeatures
 ```
 
-All features under #linearized
+All features under #linearized will be linearized together all other feature groups should be under #normal. If you use features other than the standard feature groups that come with FAS you need to supply additional annotation files in the annotation directory with the next option.
+
+[--extra_annotation] This option allows you to give additional annotations to FAS in the following way:
+
+
+```
+calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT  --extra_annotation new ...
+```
+The additional annotation file should be place in the annotation directory. If the file name for the seed is someseed.fasta than the extra annotation files should be named someseed_[EXTRA_ANNOTATION].json (eg someseed_new.json for the example), these extra files need to exist for seed, query and the references (if given). Multiple names for extra annotations can be given. 
+
+You can create these .json files from tsv formatted files by using the annoParserFAS script that comes with FAS
 
 
 ## Weighting
