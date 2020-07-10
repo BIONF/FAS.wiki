@@ -61,36 +61,27 @@ You can create these .json files from tsv formatted files by using the annoParse
 ## Output Options
 FAS has several different ways to return the output of the calculation to the user:
 
+[-n|--out_name] This option allows you to set a name for the outputfiles. By default, fast creates the outputname from the seed and query            name
 
+[--raw] This options prints the FAS scores into the terminal
+
+[--tsv] This option deactivates the tsv output, this also enables the [--raw] option
+
+[--phyloprofile] This creates an outputfile for [Phyloprofile](https://github.com/BIONF/PhyloProfile) to use. This needs a mapping file as input that maps the protein ids to their Taxons ncbi_id. This expects a tab seperated file with the protein id in the first column and the ncbi id in the second 
+
+[--domain] This option deactivates the domain output
 
 ## Weighting
-Above we used FAS at its very basic with no more options given then the bare necessities. However, there are a lot of options that can be changed. Remember that you can always use the help option (-h) to display a description of all options.
-In the first example we used a uniform weighting, so that all features would be weighted equally. To use a different weighting we need give a reference protein set [-r|]:
+Besides the uniform weighting where all features equally contribute to the score, we have a weighting based on statistical appearance of features in a reference proteome. Here, highly frequent features will have a lower weight than scarce features. This weighting can be influenced in several ways:
+
+[-r|--ref_proteome] [--ref2] These options allow you to give a reference proteome. The second option is relevant for bidirectional scoring
+
+[-g|--weight_correction] With this option you can change how FAS calculates the weights by setting a so called correction function onto the feature count. For a detailed explanation of this function please refer to the weighting section in the FAS.pdf on the gh-pages 
+
+[-x|--weight_constraints] With this option you can give FAS a so called constraints file. In this file you can set minimum weights for features or whole databases/tools. The file should look like this:
 
 ```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -r PATH/reference
-```
-
-The reference set is there give FAS information on the abundance of the features so that it can create a weighting based on that. It should have the same format as the two input sets (seed&ortholog). If you are not sure what set to use you should go with the proteome of the species the ortholog protein came from.
-
-You can use the weight correction option (-g) to change the correction function on the feature counts (default: loge):
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -r PATH/reference -g linear
-```
-
-This sets the weighting to the original from FACT.
-
-Finally you can give FAS a file with weight constraints (-x):
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -r PATH/reference -x PATH/weight_constraints
-```
-
-This file should look like this:
-
-```
- #tool_constraints (this line must be kept)
+ #tool_constraints
  coils N
  flps N
  pfam 0.5
@@ -98,106 +89,16 @@ This file should look like this:
  signalp N
  smart N
  tmhmm N
- #feature_constraints (this line must be kept)
+ #feature_constraints
  tmhmm_transmembrane 0.1
  pfam_HlyD 0.25
 ```
 
 The sum of all constraint values under #tool_constraints as well as #feature_constraints should not exceed 1.0.
-Finally you can also change the weighting of the individual scores themselves with the weights option (-w):
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -w (0.6, 0.1, 0.3)
-```
-
-This would set the weight of the MS to 0.6, the CS to 0.1 and the PS to 0.3. The CS will only be calculated if its weight is higher than 0. (Not recommended to change this)
-
-## In/Output Options
-You can use the extendedout option (-e) to deactivate the _architecture output:
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -e
-```
-
-The --query_id and --seed_id allow you to choose proteins (either option takes a variable number of arguments) from the query and seed input by their id and only make the calculation for them
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -e --query_id q_protein_1 q_protein_2 --seed_protein s_protein_967
-```
-
-You can use the raw_output option (-a) to make FAS output its score to STDOUT by setting it to 1 or 2. 1 also suppresses the normal xml output:
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -a 1
-```
-
-Using the feature_info (-y) will give you a file with information on the abundance of all seed and query features in the reference
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -y
-```
-
-FAS can write the output as the [PhyloProfile](https://github.com/BIONF/PhyloProfile) input format by using --phyloprofile. This option needs a mapping file that maps all query proteins to their species ncbi id. If the architecture output is deactivated, FAS will not create the .domains outputs.
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --phyloprofile PATH/mapping_file
-```
-
-The mapping file is a table seperated by tabs:
-
-```
-protein_id_1    ncbi_id
-protein_id_2    ncbi_id
-protein_id_3    ncbi_id
-```
-
-Finally you can use the featuretypes option (-d) to change what feature file FAS will use and which will be linearized:
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -d PATH/featuretypes
-```
-
-This needs a file that looks like this:
-
-```
- #linearized
- pfam
- smart
- #normal
- coils
- flps
- seg
- signalp
- tmhmm
- newfeatures
-```
-
-The features under #linearized will get linearized while the ones under #normal are allowed to overlap. Note, that FAS will search for files with the names given here (pfam.xml, smart.xml, cast.xml,…, newfeatures.xml). All these files need to be in one of the xml input formats of FAS:
-```
-<?xml version="1.0"?>
-<tool name="newfeatures">
- <protein id="EXAMPLE" length="439">
-     <feature type="cd00012" instance="1">
-         <start start="106"/>
-         <end end="270"/>
-     </feature>
- </protein>
-</tool>
-```
-
-OR
-
-```
-<?xml version="1.0"?>
-<tool name="PfamDB">
-    <protein id="EXAMPLE" length="439">
-        <feature type="Guanylate_cyc" instance="1" clan="CL0276" evalue="2.8e-10">
-            <start inst_eval="1.8e-14" start="1" end="48"/>
-        </feature>
-    </protein>
-</tool>
-```
 
 ## Threshold Options
+
+
 
 You can change the e-value filter for features with the efilter option (-f) and for feature instances with the inst_efilter (-i):
 
