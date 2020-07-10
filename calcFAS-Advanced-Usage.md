@@ -1,8 +1,10 @@
 * [General Options](#general-options)
 * [Input Options](#input-options)
 * [Output Options](#output-options)
-* [Weighting Options]()
-* [Threshold Options]()
+* [Weighting Options](#weighting-options)
+* [Threshold Options](#threshold-options)
+* [Annotation Options](#annotation-options)
+* [Obscure Options](#obscure-options)
 
 ## General Options
 FAS comes with multitude of options. The first group of options, the general arguments, contains 4 arguments.
@@ -97,45 +99,27 @@ Besides the uniform weighting where all features equally contribute to the score
 The sum of all constraint values under #tool_constraints as well as #feature_constraints should not exceed 1.0.
 
 ## Threshold Options
+There are several thresholds that can influence the FAS scoring:
 
+[-c|--max_overlap] [--max_overlap_percentage] These two options allow you to change how overlaps are handled. With the first option you can define how many amino acids long an overlap between features is allowed to be(default=0). The second defines how much percentage of a features length an overlap is allowed to span. If an overlap falls under both these thresholds both features are allowed in the linearized path.
 
+[-t|--priority_threshold] [-m|--max_cardinality] These two thresholds define, when FAS will switch to the greedy strategy priority mode instead of evaluating all paths exhaustively. The first threshold defines the maximum number of features while the second sets a maimum for the number of paths.
 
-You can change the e-value filter for features with the efilter option (-f) and for feature instances with the inst_efilter (-i):
+## Annotation Options
+The next group of options influence the feature annotation step before calculation:
 
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -f 0.002 -i 0.02
-```
+[-f|--eFeature]  [-i|--eInstance] These options set e-value cutoffs for the hmmscan based feature predictions pfam and smart. The first one is for the whole feature, while the second one is for feature instances. These cutoffs are also applied during calculation (If other annotations with e-values exist)
 
-You can also change the thresholds for priority mode with the priority_threshold option (-t) for the total number of feature instances and the max_cardinality option (-m) for the number of paths:
+[--eFlps] This sets an e-value cutoff for the flps tool
 
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -t 40 -m 4000
-```
+[--org] With this you can set the organism of input sequence(s) for the SignalP search 
 
-There is also the possibility of allowing small overlaps in the path. This can be done by setting max_overlap (-c) to an overlap size (in amino acids) of your choice:
+[--toolPath] This option sets the path to Annotion tool directory created with prepareFAS. You don't need to touch this unless you moved the directory
 
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -c 10
-```
+## Obscure Options
+[--priority_mode] With this option you can deactivate the use of priority mode completely. NOT RECOMMENDED as this can severely increase runtime for larger proteins.
 
-By default overlaps are allowed to take up at maximum 40% of the size of either feature. This can be changed by using the max_overlap_percentage (set by using a value between 0.0 and 1.0).
+[--timelimit] If priority mode is deactivated, you can use this option to set a soft timelimit for how long a protein pair is allowed to stay in exhaustive mode before priority mode will be reactivated
 
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME -c 10 --max_overlap_percentage 0.5
-```
-
-This would set the threshold to 50%.
-
-## Additional Options
-
-The prior checks using the priority thresholds can be deactivated using the no_priority_check option (not recommended):
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --no_priority_check
-```
-
-This opens up two more options: First the timelimit option. This option allows you to set(in seconds)/deactivate(set to 0) the timelimit the calculation for each pair is allowed to take before priority mode takes over (default 7200s). Secondly, the cores option which allows you to run the calculation on multiple cores:
-
-```
-greedyFAS -q PATH/ortholog -s PATH/seed -j JOBNAME --no_priority_check --cores 4 --timelimit 600
-```
+[-w|--score_weights]  With this you can influence the FAS score. This sets how the three scores MS, CS and PS are weighted. It takes exactly three float values. The sum should be 1.0, the default is 0.7, 0.0, 0.3 so that the MS makes up 70% of the score and the PS 30%
+ 
