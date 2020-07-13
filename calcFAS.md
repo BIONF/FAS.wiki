@@ -1,5 +1,5 @@
 # calcFAS
-* [Introductions](#introductions)
+* [Introduction](#introduction)
 * [Getting Started](#getting-started)
 * [Advanced Usage](https://github.com/BIONF/FAS/wiki/calcFAS-Advanced-Usage)
 * [File Formats](https://github.com/BIONF/FAS/wiki/file-formats)
