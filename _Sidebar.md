@@ -4,10 +4,15 @@
 # How-to
 **[[Installation]]**
 
-**[[Use stand-alone version]]**
+**[[prepareFAS]]**
 
-**[[Use the central HaMSt oneSeq]]**
+**[[annoFAS]]**
 
-**[[Add new taxa to HaMStR]]**
+**[[calcFAS]]**
+
+**[[annoParserFAS]]**
 
 # Others
+**[[File Formats]]**
+
+**[[FAQ]]**
