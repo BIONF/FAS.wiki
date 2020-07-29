@@ -23,21 +23,14 @@ After installing, please run **[prepareFAS](https://github.com/BIONF/FAS/wiki/pr
 
 # Install without Anaconda
 
-First, get the source code of FAS from our github:
-
+You can install FAS with pip:
 ```
-git clone --depth=1 https://github.com/BIONF/FAS
-```
-
-Then go to FAS directory and run pip install (\*):
-```
-cd FAS
-pip install .
+python3 -m pip install greedyFAS
 ```
 
 (\*) In case you **do not have admin rights**, and don't use package systems like Anaconda to manage environments you need to use the **--user** option:
 ```
-pip install --user .
+python3 -m pip install --user greedyFAS
 ```
 
 and then add the following line to the end of your `.bashrc` or `.bash_profile` file, restart the current terminal to apply the change:
