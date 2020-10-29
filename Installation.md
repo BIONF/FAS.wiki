@@ -7,28 +7,14 @@
 
 Check [FAQ](https://github.com/BIONF/FAS/wiki/FAQ) for setting python3 as default in Ubuntu.
 
-# Install with Anaconda
-
-You may have to add bioconda to your channels beforehand as FAS requires the some packages from this channel:
-```
-conda config --add channels bioconda
-```
-
-Then, from an activated conda environment, install FAS with
-
-```
-conda install -c BIONF fas
-```
-After installing, please run **[prepareFAS](https://github.com/BIONF/FAS/wiki/prepareFAS)** to configure FAS before using.
-
-# Install without Anaconda
+# Install using pip
 
 You can install FAS with pip:
 ```
 python3 -m pip install greedyFAS
 ```
 
-(\*) In case you **do not have admin rights**, and don't use package systems like Anaconda to manage environments you need to use the **--user** option:
+(\*) In case you **do not have admin rights**, and don't use package systems like Anaconda to manage environments you need to use the **--user** option (NOT recommended):
 ```
 python3 -m pip install --user greedyFAS
 ```
