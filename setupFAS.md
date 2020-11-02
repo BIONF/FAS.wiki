@@ -62,3 +62,9 @@ Here the input for **-t** can be any path. This command will tell you if any err
 vinh@vinh-desktop:~/bionf/FAS$ setupFAS -t ./ --check
 Annotation tools can be found at /home/vinh/annotation_fas. FAS is ready to run!
 ```
+
+For testing the annotation tools on a fast file, you can run this command:
+```
+annoFAS -i test_annofas.fa -o test_output
+```
+`test_annofas.fa` is a demo multiple fasta file, which is saved in the installed *greedyFAS* directory. Use any json viewer (such as https://jsoneditoronline.org) to inspect the output file `test_output/test_annofas.json`. If you can see all tools/databases annotated for those demo sequences then everything was set correctly and you are ready to use *greedyFAS*.
