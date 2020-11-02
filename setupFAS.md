@@ -63,7 +63,7 @@ vinh@vinh-desktop:~/bionf/FAS$ setupFAS -t ./ --check
 Annotation tools can be found at /home/vinh/annotation_fas. FAS is ready to run!
 ```
 
-For testing the annotation tools on a fast file, you can run this command:
+For testing the annotation tools on a fasta file, you can run this command:
 ```
 annoFAS -i test_annofas.fa -o test_output
 ```
