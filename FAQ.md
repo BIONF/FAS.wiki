@@ -1,11 +1,12 @@
 # Table of Contents
 * [Set python3 as default](#set-python3-as-default)
 * [Error with SignalP](#Error-with-SignalP)
+* [Error with COILS2](#Error-with-COILS2)
 * [More](#more)
 
 ## Set python3 as default
 [For Ubuntu only]
-As Python2 will soon not being supported anymore, we should move to Python3. To make Python3 as default Python for your system, just add this line at the beginning of your `~/.bashrc` file
+As Python2 will soon not being supported anymore, we should move to Python3. To make Python3 as default Python for your system, just add this line at the beginning of your `~/.bashrc` (or `~/.bash_profile`) file
 ```
 alias python=python3
 ```
@@ -47,6 +48,13 @@ $ENV{SIGNALP} = "/home/kay/annotation_fas/SignalP";
 and rerun `setupFAS` with option `--checkExecutable`
 ```
 setupFAS -t /home/vinh/annotation_tools --checkExecutable
+```
+
+## Error with COILS2
+
+In case you have issue with COILS2 while doing FAS setup, please check if the `COILSDIR` variable can be found in your `~/.bashrc` (or `~/.bash_profile`) file? This should point to the path of the installed COILS2 within the FAS annotation tool directory, e.g. `export COILSDIR=/home/vinh/annotation_fas/COILS2/coils`. If not, you can manually put that into your `~/.bashrc` (or `~/.bash_profile`) file. If it is there, you should restart the terminal (or do `source ~/.bashrc`) and rerun `setupFAS` with the option `--checkExecutable`
+```
+setupFAS -t /path/to/your/FAS/annotation_tools --checkExecutable
 ```
 
 ## More
