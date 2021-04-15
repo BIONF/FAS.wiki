@@ -24,3 +24,9 @@ The featuretypes file contains information on which feature-types are used for c
 ## weight constraints file template
 
 ## pairwise file template
+
+The pairwise file is a simple tab-separated file with:
+
+Seed_id Query_id
+
+for each pair that you want to calculate the score for. All, protein ids must be present in the seed/query input files
