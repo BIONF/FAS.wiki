@@ -2,6 +2,7 @@
 The featuretypes file contains information on which feature-types are used for calculation and if they should get linearized. Note that for non-core feature types, you need provide the annotation 
 
 `#linearized`
+
 `Pfam`
 
 `SMART`
