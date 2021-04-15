@@ -31,8 +31,4 @@ seed_id_1 query_id_1
 
 seed_id_2 query_id_2
 
-         .
-         .
-         .
-
 for each pair that you want to calculate the score for. All, protein ids must be present in the seed/query input files
