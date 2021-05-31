@@ -12,7 +12,7 @@
 
 **[[External Annotations]]**
 
-**[[Other Functions]]
+**[[Other Functions]]**
 
 # Others
 **[[File Formats]]**
