@@ -6,7 +6,7 @@
 
 **[[setup]]**
 
-**[[fas.doAnno]]**
+**[[doAnno]]**
 
 **[[fas.run]]**
 
