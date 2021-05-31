@@ -19,7 +19,7 @@ FAS comes with multitude of options. The first group of options, the general arg
 [--seed_id] / [--query_id] These two options allow you to give a number of protein from either the seed or query fasta file. FAS will only calculated scores for the chosen ids in an all against all manner:
 
 ```
-calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT --seed_id ID_1 ID_2 ... query_id ID_A
+fas.run -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT --seed_id ID_1 ID_2 ... query_id ID_A
 ```
 
 [--pairwise] With this option you can give FAS a file containing pairs of protein ids. Instead of doing an all against all calculation FAS will only calculate scores for these pairs. Each line in the file should contain one tab separated pair with the seed protein first and query second. The proteins need to be present in the seed and query input files.
@@ -29,7 +29,7 @@ calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS
 [-d|--feature_types] With this option you can give FAS an input file that controls which feature groups should be used for the calculations. You can also define which features should be linearized.
 
 ```
-calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT  -d PATH/featuretypes
+fas.run -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT  -d PATH/featuretypes
 ```
 
 This needs a file that looks like this:
@@ -53,7 +53,7 @@ All features under #linearized will be linearized together all other feature gro
 
 
 ```
-calcFAS -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT  --extra_annotation new ...
+fas.run -q PATH/ortholog.fasta -s PATH/seed.fasta -a PATH/ANNOTATION -o PATH/FAS_OUT  --extra_annotation new ...
 ```
 The additional annotation file should be place in the annotation directory. If the file name for the seed is someseed.fasta than the extra annotation files should be named someseed_[EXTRA_ANNOTATION].json (eg someseed_new.json for the example), these extra files need to exist for seed, query and the references (if given). Multiple names for extra annotations can be given. 
 
