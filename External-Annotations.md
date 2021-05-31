@@ -1,4 +1,4 @@
-# pannoParserFAS
+# fas.parseAnno
 This script can parse the `.tsv` files (for example from **InterProScan**)and create a `.json` file for **FAS**:
 
 ```
