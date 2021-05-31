@@ -8,7 +8,7 @@
 
 **[[doAnno]]**
 
-**[[fas.run]]**
+**[[run:Annotation]]**
 
 **[[fas.parseAnno]]**
 
