@@ -4,13 +4,13 @@
 # How-to
 **[[Installation]]**
 
-**[[setup]]**
+**[[setup|Setup]]**
 
-**[[doAnno]]**
+**[[doAnno|Annotation]]**
 
-**[[run:Annotation]]**
+**[[run|Calculation]]**
 
-**[[fas.parseAnno]]**
+**[[parseAnno|External Annotations]]**
 
 # Others
 **[[File Formats]]**
