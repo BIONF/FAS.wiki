@@ -4,13 +4,13 @@
 # How-to
 **[[Installation]]**
 
-**[[setupFAS]]**
+**[[fas.setup]]**
 
-**[[annoFAS]]**
+**[[fas.doAnno]]**
 
-**[[calcFAS]]**
+**[[fas.run]]**
 
-**[[annoParserFAS]]**
+**[[fas.parseAnno]]**
 
 # Others
 **[[File Formats]]**
