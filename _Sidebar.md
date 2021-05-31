@@ -4,7 +4,7 @@
 # How-to
 **[[Installation]]**
 
-**[[setupFAS]]**
+**[[setup]]**
 
 **[[fas.doAnno]]**
 
