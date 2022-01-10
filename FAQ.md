@@ -35,14 +35,14 @@ Checking if annotation tools are excutable...
 Error with SignalP. You can reinstall it by running setupFAS with --force!
 ```
 
-You can check if you have this line in the `/home/vinh/annotation_tools/SignalP/signalp` file:
+You can check if you have this line in the `/path/to/your/annotation_tools/SignalP/signalp` file:
 ```
 $ENV{SIGNALP} = '/usr/opt/www/pub/CBS/services/SignalP-4.1/signalp-4.1';
 ```
 
 If so, you should replace it with
 ```
-$ENV{SIGNALP} = "/home/kay/annotation_fas/SignalP";
+$ENV{SIGNALP} = "/path/to/your/annotation_fas/SignalP";
 ```
 
 and rerun `setupFAS` with option `--checkExecutable`
