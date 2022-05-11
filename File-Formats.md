@@ -23,6 +23,16 @@ The featuretypes file contains information on which feature-types are used for c
 
 ## weight constraints file template
 
+`#class`
+
+`pfam 0.3`
+
+`fLPS 0.1`
+
+`#type`
+
+`pfam_WASH_WAHD 0.1`
+
 ## pairwise file template
 
 The pairwise file is a simple tab-separated file with:
