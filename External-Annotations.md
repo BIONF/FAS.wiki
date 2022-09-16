@@ -1,5 +1,5 @@
 # fas.parseAnno
-This script can parse the `.tsv` files (for example from **InterProScan**)and create a `.json` file for **FAS**:
+This script can parse `.tsv` files (for example from **InterProScan**)and create a `.json` file for **FAS**:
 
 ```
 fas.parseAnno -i INPUT.tsv -o OUTPUT.json -t TOOLNAME -f PROTEIN_ID_COLUMN PROTEIN_LENGTH_COLUMN FEATURE_ID_COLUMN START_COLUMN END_COLUMN
