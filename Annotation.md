@@ -10,7 +10,7 @@
 
 `fas.doAnno` is used to perform feature annotation for a list of input protein sequences in FASTA format.
 
-Currently we annotate the protein sequences with 7 annotation tools/databases: [cast](https://academic.oup.com/bioinformatics/article/16/10/915/223582), [THMHH](http://www.cbs.dtu.dk/services/TMHMM/), [COILS](https://embnet.vital-it.ch/software/COILS_form.html), [SignalP](http://www.cbs.dtu.dk/services/SignalP/), [SEG](http://www.biology.wustl.edu/gcg/seg.html), [PFAM](https://pfam.xfam.org/) and [SMART](http://smart.embl-heidelberg.de/).
+Currently we annotate the protein sequences with 7 annotation tools/databases: [cast](https://academic.oup.com/bioinformatics/article/16/10/915/223582), [THMHH](https://services.healthtech.dtu.dk/service.php?TMHMM-2.0), [COILS](https://embnet.vital-it.ch/software/COILS_form.html), [SignalP](http://www.cbs.dtu.dk/services/SignalP/), [SEG](http://www.biology.wustl.edu/gcg/seg.html), [PFAM](https://pfam.xfam.org/) and [SMART](http://smart.embl-heidelberg.de/).
 
 _**NOTE: fas.doAnno function requires [hmmscan](http://hmmer.org/) to do the annotation. Please install it if needed!!!**_
 
