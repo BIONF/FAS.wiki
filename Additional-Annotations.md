@@ -1,12 +1,20 @@
 # Intrinsically Disordered Regions
 
-If you are installing FAS, you run **[fas.setup](https://github.com/BIONF/FAS/wiki/prepareFAS)** with the additional option .
-(\*) In case you **do not have admin rights**, and don't use package systems like Anaconda to manage environments you need to use the **--user** option (NOT recommended):
+In addition to the default feature space, FAS can annotate intrinsically disordered regions using the tool [AUCpreD](https://academic.oup.com/bioinformatics/article/32/17/i672/2450776) from the [Predict_Property package](https://github.com/realbigws/Predict_Property).
+If you are installing FAS, you can run **[fas.setup](https://github.com/BIONF/FAS/wiki/prepareFAS)** with the additional option `--disorder` to install the addon for annotating disordered regions.
+Alternatively, you can install the addon using:
 ```
-python3 -m pip install --user greedyFAS
+fas.disorder.setup -p <installation path>
 ```
 
-and then add the following line to the end of your `.bashrc` or `.bash_profile` file, restart the current terminal to apply the change:
+This script will install Predict_Property in the installation path. After that you can use `fas.disorder.predict` to annotate:
+
 ```
-export PATH=$HOME/.local/bin:$PATH
+fas.disorder.predict -i <input fasta> -o <output directory>
+```
+
+If there are problems with the automatic installation of AUCpreD, you might need to install it yourself using the manual from the [PredictProperty GitHub](https://github.com/realbigws/Predict_Property) page. You can then run:
+
+```
+fas.disorder.predict -i <input fasta> -o <output directory> -a <PredictProperty installation path>/Predict_Property/AUCpreD.sh
 ```
