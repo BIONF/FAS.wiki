@@ -15,22 +15,20 @@ SignalP
 
 ## weight constraints file template
 
-`#class`
-
-`pfam 0.3`
-
-`fLPS 0.1`
-
-`#type`
-
-`pfam_WASH_WAHD 0.1`
+```
+#class
+pfam 0.3
+fLPS 0.1
+#type
+pfam_WASH_WAHD 0.1
+```
 
 ## pairwise file template
 
 The pairwise file is a simple tab-separated file with:
 
+```
 seed_id_1 query_id_1
-
 seed_id_2 query_id_2
-
+```
 for each pair that you want to calculate the score for. All, protein ids must be present in the seed/query input files
