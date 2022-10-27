@@ -19,4 +19,4 @@ If there are problems with the automatic installation of AUCpreD, you might need
 fas.disorder.predict -i <input fasta> -o <output directory> -a <PredictProperty installation path>/Predict_Property/AUCpreD.sh
 ```
 
-To use the annotations with FAS you need to 
+To use the annotations with FAS you need to give an alternative featuretype file:
