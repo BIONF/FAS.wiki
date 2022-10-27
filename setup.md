@@ -9,7 +9,7 @@
 
 # Introduction
 
-`setupFAS` is used to prepare the annotation tools and databases that are used by default by FAS.
+`fas.setup` is used to prepare the annotation tools and databases that are used by default by FAS.
 
 Currently, FAS uses 7 standard databases/annotation tools: [PFAM](https://pfam.xfam.org/), [SMART](http://smart.embl-heidelberg.de/), [fLPS](http://biology.mcgill.ca/faculty/harrison/flps.html), [SEG](http://www.biology.wustl.edu/gcg/seg.html), [COILS](https://embnet.vital-it.ch/software/COILS_form.html), [THMHH 2.0c](http://www.cbs.dtu.dk/services/TMHMM/) and [SignalP 4.1g](http://www.cbs.dtu.dk/services/SignalP/). 
 
