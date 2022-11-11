@@ -1,7 +1,7 @@
 # fas.run
 * [Introduction](#introduction)
 * [Getting Started](#getting-started)
-* [Advanced Usage](https://github.com/BIONF/FAS/wiki/calcFAS-Advanced-Usage)
+* [Advanced Usage](https://github.com/BIONF/FAS/wiki/Advanced-Usage)
 * [File Formats](https://github.com/BIONF/FAS/wiki/file-formats)
 
 ## Introduction
