@@ -5,7 +5,7 @@
 * [File Formats](https://github.com/BIONF/FAS/wiki/file-formats)
 
 ## Introduction
-fas.run is the main script of FAS. It can be used directly with a seed and query input in fasta format. fas.run calculates the Feature Architecture Similarity between protein pairs in an all-vs-all manner (all proteins in the seed file against all proteins in the query).
+fas.run is the main script of FAS. It can be used directly with a seed and query input in fasta format. fas.run calculates the Feature Architecture Similarity between protein pairs in an all-vs-all manner (all proteins in the seed file against all proteins in the query). This behavior can be changed with options under [Advanced Usage](https://github.com/BIONF/FAS/wiki/calcFAS-Advanced-Usage).
 
 ## Getting started
 FAS can be run by using the following command:
