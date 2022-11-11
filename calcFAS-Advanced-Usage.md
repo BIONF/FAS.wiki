@@ -116,10 +116,12 @@ The next group of options influence the feature annotation step before calculati
 
 [--toolPath] This option sets the path to Annotion tool directory created with prepareFAS. You don't need to touch this unless you moved the directory
 
-## Obscure Options
+## Obscure Options (other options)
 [--priority_mode] With this option you can deactivate the use of priority mode completely. NOT RECOMMENDED as this can severely increase runtime for larger proteins.
 
 [--timelimit] If priority mode is deactivated, you can use this option to set a soft timelimit for how long a protein pair is allowed to stay in exhaustive mode before priority mode will be reactivated
 
 [-w|--score_weights]  With this you can influence the FAS score. This sets how the three scores MS, CS and PS are weighted. It takes exactly three float values. The sum should be 1.0, the default is 0.7, 0.0, 0.3 so that the MS makes up 70% of the score and the PS 30%
+
+[--empty_as_1] Per default, if both proteins have no annotated features, an empty feature architecture, FAS will return a score of 0 (no features shared). When this option is activated, FAS will score these pairs with 1 instead.
  
