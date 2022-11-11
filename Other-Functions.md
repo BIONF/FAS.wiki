@@ -1,4 +1,4 @@
-The FAS package contains a number of additional functions that are not part of the main calculation. Use the -h option to get more information on each of these.
+The FAS package contains a number of additional functions that are not part of the main calculation. Use the -h option to get more information on each of them.
 
 ## fas.calcComplexity
 This function allows you to calculate the complexity of the overlap graphs, the number of alternative overlap free paths, for a set of proteins.
@@ -16,4 +16,4 @@ Checks annotation .json file of a multifasta file for missing proteins.
 Find proteins in a .json file that contain a certain feature/domain.
 
 ## fas.runFdogFas
-This function is specifically [fDOG](https://github.com/BIONF/fDOG). 
+This function is specifically used in [fDOG](https://github.com/BIONF/fDOG). It is dependent on the file and folder formatting of fDOG to produce the final [PhyloProfile](https://github.com/BIONF/PhyloProfile) output of the pipline.
