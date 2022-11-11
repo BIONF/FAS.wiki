@@ -9,7 +9,7 @@ To get started go to **[[Installation]]** or use the table of contents to the ri
 
 # Troubleshooting
 
-If you have problems or come across bugs, please use the Issues section of our github repository or contact us:
+If you have problems or come across bugs, please use the [Issues](https://github.com/BIONF/FAS/issues) section of our github repository or contact us:
 
 Julian Dosch dosch@bio.uni-frankfurt.de
 
