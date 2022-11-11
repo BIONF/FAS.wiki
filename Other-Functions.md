@@ -16,4 +16,4 @@ Checks annotation .json file of a multifasta file for missing proteins.
 Find proteins in a .json file that contain a certain feature/domain.
 
 ## fas.runFdogFas
-This function is specifically fDog. 
+This function is specifically [fDOG](https://github.com/BIONF/fDOG). 
