@@ -5,3 +5,13 @@ FAS is a new release of the original [FACT](https://bmcbioinformatics.biomedcent
 
 To get started go to **[[Installation]]** or use the table of contents to the right to navigate through the wiki.
 
+
+
+# Troubleshooting
+
+If you have problems or come across bugs, please use the Issues section of our github repository or contact us:
+
+Julian Dosch dosch@bio.uni-frankfurt.de
+
+Ingo Ebersberger ebersberger@bio.uni-frankfurt.de
+
