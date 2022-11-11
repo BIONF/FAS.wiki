@@ -14,6 +14,8 @@
 
 **[[Calculation]]**
 
+**[[Advanced Usage]]**
+
 **[[Other Functions]]**
 
 # Others
