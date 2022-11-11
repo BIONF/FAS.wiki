@@ -69,7 +69,7 @@ FAS has several different ways to return the output of the calculation to the us
 
 [--tsv] This option deactivates the tsv output, this also enables the [--raw] option
 
-[--phyloprofile] This creates an outputfile for [Phyloprofile](https://github.com/BIONF/PhyloProfile) to use. This needs a mapping file as input that maps the protein ids to their Taxons ncbi_id. This expects a tab seperated file with the protein id in the first column and the ncbi id in the second 
+[--phyloprofile] This creates an outputfile for [Phyloprofile](https://github.com/BIONF/PhyloProfile) to use. This needs a mapping file (see [[File Formats]]) as input that maps the protein ids to their Taxons ncbi_id. This expects a tab seperated file with the protein id in the first column and the ncbi id in the second 
 
 [--domain] This option deactivates the domain output
 
