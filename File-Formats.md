@@ -33,3 +33,13 @@ seed_id_1 query_id_1
 seed_id_2 query_id_2
 ```
 for each pair that you want to calculate the score for. All, protein ids must be present in the seed/query input files
+
+## Phyloprofile mapping file template
+
+The phyloprofile mapping file is a tab-separated file that contains the NCBI id of the source proteome of each query preotein.
+
+```
+A2P2R3  ncbi559292
+A5Z2X5  ncbi559292
+D6VPM8  ncbi559292
+```
