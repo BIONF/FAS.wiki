@@ -14,7 +14,7 @@
 
 **[[Calculation]]**
 
-**[[Advanced Usage]]**
+**[Advanced Usage](https://github.com/BIONF/FAS/wiki/calcFAS-Advanced-Usage)**
 
 **[[Other Functions]]**
 
