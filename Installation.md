@@ -18,4 +18,4 @@ and then add the following line to the end of your `.bashrc` or `.bash_profile` 
 ```
 export PATH=$HOME/.local/bin:$PATH
 ```
-After installing, please run **[fas.setup](https://github.com/BIONF/FAS/wiki/prepareFAS)** to configure FAS before using.
+After installing, please run **[fas.setup](https://github.com/BIONF/FAS/wiki/setup)** to configure FAS before using.
