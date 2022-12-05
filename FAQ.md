@@ -52,7 +52,7 @@ setupFAS -t /home/vinh/annotation_tools --checkExecutable
 
 ## Error with COILS2
 
-In case you have issue with COILS2 while doing FAS setup, please check if the `COILSDIR` variable can be found in your `~/.bashrc` (or `~/.bash_profile`) file? This should point to the path of the installed COILS2 within the FAS annotation tool directory, e.g. `export COILSDIR=/home/vinh/annotation_fas/COILS2/coils`. If not, you can manually put that into your `~/.bashrc` (or `~/.bash_profile`) file. If it is there, you should restart the terminal (or do `source ~/.bashrc`) and rerun `setupFAS` with the option `--checkExecutable`
+In case you have issue with COILS2 while doing FAS setup, please check if the `COILSDIR` variable can be found in `/path/to/your/FAS/annotation_tools/fas.profile`, (or `~/.bashrc`, `~/.bash_profile` for FAS older than v1.14) file? This should point to the path of the installed COILS2 within the FAS annotation tool directory, e.g. `export COILSDIR=/home/vinh/annotation_fas/COILS2/coils`. If not, you can manually put that into the corresponding file (see [how to set COILSDIR variable](https://github.com/BIONF/FAS/wiki/setup#add-COILSDIR-to-bashrc-or-bash_profile)). If it is there, you should source the file (`source /path/to/your/FAS/annotation_tools/fas.profile` or `source ~/.bashrc`) and rerun `setupFAS` with the option `--checkExecutable`
 ```
 setupFAS -t /path/to/your/FAS/annotation_tools --checkExecutable
 ```
