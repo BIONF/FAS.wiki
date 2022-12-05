@@ -5,6 +5,7 @@
    * [Reinstall annotation tools](#reinstall-annotation-tools)
    * [Write path configuration file](#write-path-configuration-file)
    * [Check if FAS ready to run](#check-if-FAS-ready-to-run)
+   * [Add COILSDIR to bashrc or bash_profile](#add-COILSDIR-to-bashrc-or-bash_profile)
 
 
 # Introduction
@@ -68,3 +69,13 @@ For testing the annotation tools on a fasta file, you can run this command:
 fas.doAnno -i test_annofas.fa -o test_output
 ```
 `test_annofas.fa` is a demo multiple fasta file, which is saved in the installed *greedyFAS* directory. Use any json viewer (such as https://jsoneditoronline.org) to inspect the output file `test_output/test_annofas.json`. If you can see all tools/databases annotated for those demo sequences then everything was set correctly and you are ready to use *greedyFAS*.
+
+## Add COILSDIR to bashrc or bash_profile
+
+Everytime your restart the terminal you need to run `source ~/annotation_tools/fas.profile` to set value for COILSDIR variable of COILS program. If you want to set it permanently, you can add the following line in your `~/annotation_tools/fas.profile` file to `~/.bashrc` (or `~/.bash_profile or ~/.zshrc, depends on your system)
+
+```
+export COILSDIR=/home/vinh/annotation_fas/COILS2/coils
+```
+
+By that, everytime when you start the terminal, the value for COILSDIR will be set automatically.
