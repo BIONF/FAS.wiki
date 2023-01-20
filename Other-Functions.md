@@ -15,5 +15,8 @@ Checks annotation .json file of a multifasta file for missing proteins.
 ## fas.getProtByAnno
 Find proteins in a .json file that contain a certain feature/domain.
 
+## fas.overlapStatistics
+Get an overview of the overlaps between two feature classes in a given annotation file. This should give an idea if it would make to merge two classes into one for linearization.
+
 ## fas.runFdogFas
 This function is specifically used in [fDOG](https://github.com/BIONF/fDOG). It is dependent on the file and folder formatting of fDOG to produce the final [PhyloProfile](https://github.com/BIONF/PhyloProfile) output of the pipline.
