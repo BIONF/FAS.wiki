@@ -18,6 +18,8 @@
 
 **[[Other Functions]]**
 
+**[[Adjusting Parameters]]**
+
 # Others
 **[[File Formats]]**
 
