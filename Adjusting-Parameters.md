@@ -15,3 +15,19 @@ Lastly, the minimal weight constraints option is of interest when there is inter
 The score weighting decides how much the individual scores (Multiplicity Score, Positional Score) contribute to the combined FAS score. As the .tsv output of FAS also provides the individual scores it is not recommended to change these weightings.
 However, as the linearization is driven by the combined FAS score it might be interest when working with proteins where large differences in the position of features is expected. This might be relevant when using FAS to find similar feature architectures independent of gene orthology as it was done in the comparison with Blast in [FACT](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-11-417). It also might be of interest when comparing different splice forms of genes affected by alternative splicing as this can shift the position of features in the resulting protein isoforms. Here, one can increase the weighting of the PS score to be more important (~0.5 to 0.7). 
 Another change that might be of interest is to include the Clan score (CS) to the combined FAS score. The CS is similar to the MS score, however it uses (Pfam) clan ids instead of feature ids when available. This means feature will be considered as identical if they are part of the same clan. As we only have clan information for Pfam and the linearization is implemented to handle overlapping annotations this score does not contribute to the combined score. However, it might be of interest when working with feature sets that provide clan or similar information on which feature types are similar (i.e, Interpro). Here, one might want to add the clan score or even replace the MS score with it.
+
+
+## Overlap Thresholds
+
+The overlap thresholds provides the possibility to ignore small overlaps. Per default, FAS take all overlaps into account. Optimal overlap thresholds somewhat depend on the features, however we do not going higher than 30 AA for max overlap and 50% for max overlap percentage.
+
+
+## Priority Mode thresholds
+
+We do not recommend to completely deactivate priority mode as the calculation time for certain proteins is not feasible. It might be of interest to change the threshold when the priority mode is applied. This is a trade of between calculation speed and precision. The threshold is set more towards speed, as such, lowering the threshold will not increase calculation speed by much. The threshold can be increased however we do not recommend to increase the priority and max cardinality past 100 and 100000, respectively.
+
+
+## e-value thresholds
+
+Per default, the e-value threshold of FAS for Pfam/Smart domains is a bit more inclusive. For alternative values we recommend looking at default cut offs of the individual feature classes.
+
