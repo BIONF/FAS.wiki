@@ -8,14 +8,27 @@ We do not recommend changing the weight correction function in standard analysis
 
 ### Adjusting Feature Weights Manually
 
-Lastly, the minimal weight constraints option is of interest when there is interest in a specific feature. Again, this option has no recommended settings as it depends highly on the research question. For example, if one is interested in proteins that contain Transmembrane domains, it might be interest to set the minimal weight to 0.5 to make sure that even in architectures with many features this domain will drive the scoring. Note, that this option is only available when using the statistical, reference based weighting.
+Lastly, the minimal weight constraints option is of interest when there is interest in a specific feature. Again, this option has no recommended settings as it depends highly on the research question. For example, if one is interested in proteins that contain Transmembrane domains, it might be interest to set the minimal weight to 0.5 to make sure that even in architectures with many features this domain will drive the scoring: 
 
-
+```
+ #tool_constraints
+ coils N
+ flps N
+ pfam N
+ seg N
+ signalp N
+ smart N
+ tmhmm N
+ #feature_constraints
+ tmhmm_transmembrane 0.5
+```
 
 An example of this can be seen in the figure below. Here, one of the proteins Q9Y6X5 has a Transmembrane domain while the other is missing this domain. Per default, the domain gets a weight of 0.16, resulting in a FAS score of 0.61. With the minimal weight setting of 0.5 for Transmembrane domains this domain will have a higher weight, thus further reducing the score to 0.28.
  
 ![](https://github.com/BIONF/FAS/blob/gh-pages/Q9Y6X5.png)
 
+
+Note, that this option is only available when using the statistical, reference based weighting.
 
 
 ## Score weighting
