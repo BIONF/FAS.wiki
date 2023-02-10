@@ -9,7 +9,7 @@ We do not recommend changing the weight correction function in standard analysis
 Lastly, the minimal weight constraints option is of interest when there is interest in a specific feature. Again, this option has no recommended settings as it depends highly on the research question. For example, if one is interested in proteins that contain Transmembrane domains, it might be interest to set the minimal weight to 0.5 to make sure that even in architectures with many features this domain will drive the scoring. Note, that this option is only available when using the statistical, reference based weighting.
 As an example of this can be seen below.
 
-
+![](https://github.com/BIONF/FAS/blob/gh-pages/Q9Y6X5.png)
 
 
 
