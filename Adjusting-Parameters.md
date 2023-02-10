@@ -7,6 +7,17 @@ We generally recommend the statistical weighting in standard analysis as this as
 We do not recommend changing the weight correction function in standard analysis. This option is mainly for fine tuning the weighting. It might be of interest when setting up a standard reference protein set (We usually recommend using the protein set of the seed or ortholog taxa as reference. However, this may not always be feasible). There is no definite way to recommend settings here. We suggest testing out the different functions and decide based on the results.
 
 Lastly, the minimal weight constraints option is of interest when there is interest in a specific feature. Again, this option has no recommended settings as it depends highly on the research question. For example, if one is interested in proteins that contain Transmembrane domains, it might be interest to set the minimal weight to 0.5 to make sure that even in architectures with many features this domain will drive the scoring. Note, that this option is only available when using the statistical, reference based weighting.
+As an example we can apply this using this constraints file:
+`#tool_constraints`
+`coils	N`
+`flps	N`
+`pfam	N`
+`seg	N`
+`signalp	N`
+`smart	N`
+`tmhmm	N`
+`#feature_constraints`
+`tmhmm_transmembrane	0.5`
 
 
 ## Score weighting
