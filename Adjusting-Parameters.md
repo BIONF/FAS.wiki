@@ -23,11 +23,11 @@ Lastly, the minimal weight constraints option is of interest when there is inter
  tmhmm_transmembrane 0.5
 ```
 
-An example of this can be seen in the figure below. Here, we compared the standard statistical weighting against the weighting with minimal weight for Transmembrane domains set to 0.5, by calculating both versions for a set of orthologs predicted by OMA pairwise for the Quest for Ortholog benchmark. 
+An example of this can be seen in the figure below. Here, we compared the standard statistical weighting against the weighting with minimal weight for Transmembrane domains set to 0.5, by calculating both versions for a set of orthologs predicted by OMA pairwise for the Quest for Ortholog benchmark service and plotted them against each other in a scatter plot. The majority of pairs, where neither of the pair has any Transmembrane domains, do not have change in their score (diagonal from 0,0 to 1,1). Pairs with Transmembrane domains, however, can have difference in the score.
 
 ![](https://github.com/BIONF/FAS/blob/gh-pages/constraints_TMHMM_05.png)
 
-One of the proteins Q9Y6X5 has a Transmembrane domain while the other is missing this domain. Per default, the domain gets a weight of 0.16, resulting in a FAS score of 0.61. With the minimal weight setting of 0.5 for Transmembrane domains this domain will have a higher weight, thus further reducing the score to 0.28.
+An example for a specific protein pair, the proteins Q9Y6X5 and has a Transmembrane domain while the other is missing this domain. Per default, the domain gets a weight of 0.16, resulting in a FAS score of 0.61. With the minimal weight setting of 0.5 for Transmembrane domains this domain will have a higher weight, thus further reducing the score to 0.28.
  
 ![](https://github.com/BIONF/FAS/blob/gh-pages/Q9Y6X5.png)
 
