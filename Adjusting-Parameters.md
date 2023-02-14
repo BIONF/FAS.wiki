@@ -27,7 +27,7 @@ An example of this can be seen in the figure below. Here, we compared the standa
 
 ![](https://github.com/BIONF/FAS/blob/gh-pages/constraints_TMHMM_05.png)
 
-An example for a specific protein pair, the proteins Q9Y6X5 and has a Transmembrane domain while the other is missing this domain. Per default, the domain gets a weight of 0.16, resulting in a FAS score of 0.61. With the minimal weight setting of 0.5 for Transmembrane domains this domain will have a higher weight, thus further reducing the score to 0.28.
+As an example for a specific protein pair, the next figure shows the architectures of Q9Y6X5 and P39997, which are a case where one protein has a Transmembrane domain while the other is missing the domain. Per default, the domain gets a weight of 0.16, resulting in a FAS score of 0.61. With the minimal weight setting of 0.5 for Transmembrane domains this domain will have a higher weight, thus further reducing the score to 0.28.
  
 ![](https://github.com/BIONF/FAS/blob/gh-pages/Q9Y6X5.png)
 
