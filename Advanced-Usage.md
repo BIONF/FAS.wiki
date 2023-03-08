@@ -73,6 +73,8 @@ FAS has several different ways to return the output of the calculation to the us
 
 [--domain] This option deactivates the domain output
 
+[--no_config] This options deactivates the config.yml output
+
 ## Weighting
 Besides the uniform weighting where all features equally contribute to the score, we have a weighting based on statistical appearance of features in a reference proteome. Here, highly frequent features will have a lower weight than scarce features. This weighting can be influenced in several ways:
 
