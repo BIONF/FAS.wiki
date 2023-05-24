@@ -37,11 +37,16 @@ fas.setup -t ~/annotation_tools --checkExecutable
 
 ## Reinstall annotation tools
 
-In some cases you will need to reinstall or update the annotation tools:
+In some cases you will need to reinstall or update the annotation tools. If you want to do that for all the tools, just use the command
 ```
 fas.setup -t ~/annotation_tools --force
 ```
-Please note, in this case, the file *annoTools.txt* will be also rewritten. If you've modified it before, you need to do that again.
+Or you can reinstall only some particular tools with the command
+```
+fas.setup -t ~/annotation_tools --reinstall SEG PFAM
+```
+
+_Please note, in this case, the file **annoTools.txt** will be also rewritten. If you've modified it before, you need to do that again._
 
 ## Write path configuration file
 
