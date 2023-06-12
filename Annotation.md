@@ -29,7 +29,7 @@ fas.doAnno -i input.fasta -o /annotation/path/ -n myname
 
 If you want to redo the annotation for one of the annotation tools/databses, you can use the **--redo** option:
 ```
-fas.doAnno -i input.fasta -o /annotation/path/ -redo flps
+fas.doAnno -i input.fasta -o /annotation/path/ --redo flps
 ```
 The possible input for this option is one of these choices `flps, tmhmm, signalp, coils2, seg, smart, pfam`. Only one selection allowed, and it must be in `/path/to/annotation_fas/annoTools.txt` ([check here for more info about this file](https://github.com/BIONF/FAS/wiki/prepareFAS)).
 
