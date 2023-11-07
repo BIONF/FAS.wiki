@@ -1,4 +1,4 @@
-## featuretypes file template
+## Featuretypes file template
 The featuretypes file contains information on which feature-types are used for calculation and if they should get linearized. Note that for non-core feature types, you need provide the annotation 
 
 ```
@@ -14,7 +14,7 @@ SignalP
 #checked 
 ```
 
-## weight constraints file template
+## Weight constraints file template
 
 ```
 #class
@@ -24,7 +24,7 @@ fLPS 0.1
 pfam_WASH_WAHD 0.1
 ```
 
-## pairwise file template
+## Pairwise file template
 
 The pairwise file is a simple tab-separated file with:
 
@@ -32,7 +32,18 @@ The pairwise file is a simple tab-separated file with:
 seed_id_1 query_id_1
 seed_id_2 query_id_2
 ```
-for each pair that you want to calculate the score for. All, protein ids must be present in the seed/query input files
+For each pair that you want to calculate the score for. All, protein ids must be present in the seed/query input files
+
+## Pairwise file with different pairs of taxa template
+
+Tab-separated file with 4 columns:
+
+```
+id_1 taxon_1 id_1 taxon_2
+id_2 taxon_1 id_2 taxon_2
+id_1 taxon_1 id_3 taxon_3
+```
+Note: All, protein ids must be present in the seed/query input files
 
 ## Phyloprofile mapping file template
 
