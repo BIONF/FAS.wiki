@@ -39,11 +39,11 @@ For each pair that you want to calculate the score for. All, protein ids must be
 Tab-separated file with 4 columns:
 
 ```
-id_1 taxon_1 id_1 taxon_2
-id_2 taxon_1 id_2 taxon_2
-id_1 taxon_1 id_3 taxon_3
+id_A taxon_1 id_A taxon_2
+id_B taxon_1 id_B taxon_2
+id_A taxon_1 id_C taxon_3
 ```
-Note: All, protein ids must be present in the seed/query input files
+Note: with current output file format, protein IDs between different taxa need to be unique (e.g. 2 taxa cannot have proteins with the same IDs).
 
 ## Phyloprofile mapping file template
 
